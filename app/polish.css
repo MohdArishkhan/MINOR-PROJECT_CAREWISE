@@ -122,6 +122,20 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .profile-fields input:focus, .profile-fields select:focus { border-color: #6da8d0; box-shadow: 0 0 0 3px rgba(23,105,170,.12); }
 .privacy-note { display: flex; align-items: flex-start; gap: 9px; padding: 12px; color: #688094; background: #eef6fb; border-radius: 7px; font-size: 11px; line-height: 1.5; }
 .privacy-note svg { flex: 0 0 auto; color: #1769aa; }
+.specialist-form { display: grid; gap: 20px; }
+.specialist-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.specialist-fields label { display: grid; gap: 7px; color: #42627a; font-size: 12px; font-weight: 600; }
+.specialist-fields input, .specialist-fields select { width: 100%; padding: 11px 12px; border: 1px solid #cfe0ec; border-radius: 7px; outline: 0; color: #193c59; background: #fbfdff; font-size: 13px; }
+.specialist-fields input:focus, .specialist-fields select:focus { border-color: #6da8d0; box-shadow: 0 0 0 3px rgba(23,105,170,.12); }
+.specialist-form > .primary-button { justify-self: start; }
+.specialist-results { display: grid; gap: 10px; }
+.specialist-results > .identified { margin: 0 0 2px; }
+.specialist-result { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px; border: 1px solid #d5e2ec; border-radius: 8px; background: #fbfdff; }
+.specialist-result h3 { margin: 0 0 4px; color: #1d4562; font-size: 14px; }
+.specialist-result p { margin: 0 0 5px; color: #6d8394; font-size: 11px; line-height: 1.45; }
+.specialist-result small { color: #8a9daa; font-size: 10px; text-transform: capitalize; }
+.specialist-result a { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: #1769aa; font-size: 11px; font-weight: 700; text-decoration: none; }
+.specialist-result a:hover { color: #115487; }
 .topbar { height: 72px; padding: 0 clamp(20px, 4vw, 56px); background: rgba(255,255,255,.86); border-color: #d8e3ed; backdrop-filter: blur(14px); }
 .top-title { color: #6a8197; font-weight: 600; }
 .language-picker { display: inline-flex; align-items: center; gap: 7px; color: #6a8197; font-size: 11px; font-weight: 600; }
@@ -215,4 +229,5 @@ button:active:not(:disabled) { transform: translateY(1px); }
 @media (max-width: 600px) { .safety-check { align-items: flex-start; flex-direction: column; } .safety-check > a { width: 100%; justify-content: center; } }
 @media (max-width: 800px) { .profile-grid { grid-template-columns: 1fr; } .profile-card { padding: 20px; } }
 @media (max-width: 500px) { .top-profile-button strong { display: none; } .top-profile-button { padding: 0; } }
+@media (max-width: 600px) { .specialist-fields { grid-template-columns: 1fr; } .specialist-form > .primary-button { width: 100%; } .specialist-result { align-items: flex-start; flex-direction: column; } }
 @media (max-width: 500px) { .language-picker span { display: none; } .language-picker select { min-width: 82px; } }
