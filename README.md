@@ -77,6 +77,7 @@ Create a `.env.local` file in the project root:
 
 ```bash
 GEMINI_API_KEY=your_google_gemini_api_key
+OPENAIROUTER_API_KEY="YOUR KEY FOR FALLBACK MECHANISM"
 ```
 
 Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey). The specialist finder uses OpenStreetMap's public Nominatim and Overpass APIs, which don't require a key but are subject to their fair-use rate limits.
