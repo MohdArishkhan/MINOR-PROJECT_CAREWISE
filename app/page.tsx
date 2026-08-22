@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 
 const navItems = [
-  { label: 'Overview', icon: Home, key: 'home' },
+  { label: 'Overview', icon: HomeIcon, key: 'home' },
   { label: 'Chat consult', icon: MessageCircle, key: 'chat' },
   { label: 'Symptom scanner', icon: Activity, key: 'scan' },
   { label: 'History', icon: Clock3, key: 'history' },
