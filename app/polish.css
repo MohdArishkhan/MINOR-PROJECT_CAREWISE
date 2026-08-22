@@ -154,6 +154,10 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .quick-card { min-height: 152px; border-color: #d5e2ec; border-radius: 10px; background: rgba(255,255,255,.9); box-shadow: 0 4px 16px rgba(30,73,112,.05); }
 .quick-card:hover { border-color: #82b7dc; box-shadow: 0 10px 24px rgba(30,73,112,.12); transform: translateY(-3px); }
 .quick-primary { background: #e4f1fb; }
+.consult-card { background: #f0f6fb; border-color: #bfd8e9; }
+.consult-card { display: none; }
+.consult-card > svg:first-child { background: #d7e9f6; color: #1769aa; }
+.consult-card:hover { border-color: #6da8d0; background: #e6f2fa; }
 .quick-card>svg:first-child { background: #d5eaf8; color: #1769aa; }
 .quick-card b { color: #20464b; }
 .quick-card span { color: #708589; }
