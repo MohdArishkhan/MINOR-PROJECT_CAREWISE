@@ -1,47 +1,40 @@
-export default function Page() {
-  return (
-    <main
-      style={{
-        colorScheme: 'light dark',
-        position: 'relative',
-        display: 'flex',
-        minHeight: '100vh',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'light-dark(#fff, #000)',
-        color: 'light-dark(#000, #fff)',
-      }}
-    >
-      <svg
-        aria-hidden="true"
-        style={{ width: 80, height: 80 }}
-        width={80}
-        height={80}
-        fill="none"
-        viewBox="0 0 20 20"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="currentColor"
-        strokeWidth="0.5"
-      >
-        <path
-          d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <p
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 'calc(50% + 56px)',
-          transform: 'translateX(-50%)',
-          whiteSpace: 'nowrap',
-          fontSize: '14px',
-          fontWeight: 500,
-          color: 'light-dark(#71717a, #a1a1aa)',
-        }}
-      >
-        Your v0 generation will show here.
-      </p>
-    </main>
-  )
+'use client'
+
+import { useState } from 'react'
+import {
+  Activity, AlertTriangle, ArrowRight, Bell, Check, ChevronDown, Clock3, FileText,
+  Home as HomeIcon, Info, Menu, MessageCircle, Paperclip, Plus, Search, Send, Settings,
+  ShieldCheck, Sparkles, Stethoscope, Sun, Upload, UserRound, X, Zap,
+} from 'lucide-react'
+
+const navItems = [
+  { label: 'Overview', icon: Home, key: 'home' },
+  { label: 'Chat consult', icon: MessageCircle, key: 'chat' },
+  { label: 'Symptom scanner', icon: Activity, key: 'scan' },
+  { label: 'History', icon: Clock3, key: 'history' },
+]
+const consultations = [
+  { title: 'Recurring headaches', date: 'Today, 10:42 AM', tag: 'General health', color: 'mint' },
+  { title: 'Understanding blood work', date: 'Yesterday, 4:18 PM', tag: 'Lab results', color: 'blue' },
+  { title: 'Seasonal allergies', date: 'Mar 14, 9:06 AM', tag: 'Symptoms', color: 'amber' },
+]
+
+function Brand() { return <div className="flex items-center gap-3"><div className="brand-mark"><Stethoscope size={19} strokeWidth={2.4} /></div><span className="text-[17px] font-semibold tracking-[-0.02em]">carewise</span></div> }
+function IconButton({ children, label, onClick }: { children: React.ReactNode; label: string; onClick?: () => void }) { return <button aria-label={label} onClick={onClick} className="icon-button">{children}</button> }
+function Sidebar({ view, setView, open, setOpen }: { view: string; setView: (v: string) => void; open: boolean; setOpen: (v: boolean) => void }) {
+  return <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
+    <div className="flex items-center justify-between"><Brand /><IconButton label="Close menu" onClick={() => setOpen(false)}><X size={18} /></IconButton></div>
+    <div className="mt-10"><p className="eyebrow">Workspace</p><nav className="mt-3 space-y-1">{navItems.map((item) => { const I = item.icon; return <button key={item.key} onClick={() => { setView(item.key); setOpen(false) }} className={`nav-item ${view === item.key ? 'nav-active' : ''}`}><I size={18} /><span>{item.label}</span>{item.key === 'chat' && <span className="nav-dot" />}</button> })}</nav></div>
+    <div className="mt-auto space-y-1"><button onClick={() => setView('settings')} className={`nav-item ${view === 'settings' ? 'nav-active' : ''}`}><Settings size={18} /><span>Settings</span></button><div className="profile-card"><div className="avatar">AM</div><div className="min-w-0"><p className="text-sm font-semibold">Alex Morgan</p><p className="truncate text-xs text-muted-foreground">Personal workspace</p></div><ChevronDown size={15} className="ml-auto text-muted-foreground" /></div></div>
+  </aside>
 }
+function Topbar({ setOpen, setView }: { setOpen: (v: boolean) => void; setView: (v: string) => void }) { return <header className="topbar"><div className="flex items-center gap-3"><IconButton label="Open menu" onClick={() => setOpen(true)}><Menu size={19} /></IconButton><div className="search"><Search size={16} /><input aria-label="Search carewise" placeholder="Search your care history" /></div></div><div className="flex items-center gap-2"><span className="hidden text-xs text-muted-foreground sm:inline">Wed, Mar 19</span><IconButton label="Toggle theme"><Sun size={18} /></IconButton><button onClick={() => setView('emergency')} className="emergency"><AlertTriangle size={16} /> Emergency help</button><div className="avatar small">AM</div></div></header> }
+function SectionTitle({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) { return <div className="flex items-end justify-between gap-4"><div><p className="eyebrow">{eyebrow}</p><h1 className="mt-2 text-balance text-[clamp(1.8rem,3vw,2.65rem)] font-semibold tracking-[-0.045em]">{title}</h1></div>{children}</div> }
+function Home({ setView }: { setView: (v: string) => void }) { return <div className="content"><SectionTitle eyebrow="Wednesday, March 19" title="Good morning, Alex."><button className="secondary-button hidden sm:flex" onClick={() => setView('history')}><Clock3 size={16} /> View history</button></SectionTitle><p className="mt-3 max-w-xl text-[15px] leading-6 text-muted-foreground">Your health, understood. Ask a question, scan a report, or pick up where you left off.</p>
+  <div className="quick-grid mt-9"><button onClick={() => setView('chat')} className="quick-card quick-primary"><div className="quick-icon"><MessageCircle size={22} /></div><div><h2>Start a chat consult</h2><p>Talk through symptoms, medications, or any health question.</p></div><ArrowRight className="quick-arrow" size={19} /></button><button onClick={() => setView('scan')} className="quick-card"><div className="quick-icon pale"><Upload size={21} /></div><div><h2>Scan a medical report</h2><p>Get a clearer explanation of your lab results or documents.</p></div><ArrowRight className="quick-arrow" size={19} /></button></div>
+  <div className="mt-11 grid gap-10 lg:grid-cols-[1.35fr_.9fr]"><section><div className="mb-4 flex items-center justify-between"><h2 className="section-heading">Recent consultations</h2><button onClick={() => setView('history')} className="text-button">See all <ArrowRight size={14} /></button></div><div className="consult-list">{consultations.map((item) => <button key={item.title} onClick={() => setView('chat')} className="consult-row"><div className={`consult-icon ${item.color}`}><MessageCircle size={17} /></div><div className="min-w-0 flex-1 text-left"><p className="truncate text-sm font-semibold">{item.title}</p><p className="mt-1 text-xs text-muted-foreground">{item.date}</p></div><span className="pill">{item.tag}</span><ArrowRight size={16} className="text-muted-foreground" /></button>)}</div></section><section><h2 className="section-heading mb-4">Medication reminders</h2><div className="reminder-card"><div className="flex items-start justify-between"><div className="reminder-icon"><Zap size={17} /></div><span className="status"><span /> Up next</span></div><p className="mt-5 text-sm font-semibold">Vitamin D3</p><p className="mt-1 text-xs leading-5 text-muted-foreground">1 capsule · with food</p><div className="mt-5 flex items-center justify-between border-t border-border pt-4"><span className="text-xs text-muted-foreground">Today at 12:30 PM</span><button className="check-button" aria-label="Mark Vitamin D3 as taken"><Check size={15} /></button></div></div></section></div>
+  <div className="trust-banner mt-10"><ShieldCheck size={21} /><div><p className="text-sm font-semibold">Private by design</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Your health conversations are encrypted and never shared without your permission.</p></div><Info size={16} className="ml-auto shrink-0 text-muted-foreground" /></div></div> }
+function Chat({ setView }: { setView: (v: string) => void }) { const [messages, setMessages] = useState([{ from: 'ai', text: 'Hi Alex, I’m here to help you make sense of your health. What would you like to talk through today?' }]); const [input, setInput] = useState(''); const send = () => { if (!input.trim()) return; setMessages([...messages, { from: 'user', text: input }, { from: 'ai', text: 'Thanks for sharing that. I can help you think through the next steps. Could you tell me a little more about when this started?' }]); setInput('') }; return <div className="content chat-content"><SectionTitle eyebrow="Carewise consult" title="How can I help today?"><button onClick={() => setView('home')} className="secondary-button hidden sm:flex"><Plus size={16} /> New consult</button></SectionTitle><div className="chat-panel mt-8"><div className="chat-messages">{messages.map((m, i) => <div key={i} className={`message ${m.from === 'user' ? 'message-user' : ''}`}><div className={m.from === 'ai' ? 'ai-avatar' : 'avatar'}>{m.from === 'ai' ? <Sparkles size={16} /> : 'AM'}</div><div><p className="message-label">{m.from === 'ai' ? 'Carewise assistant' : 'You'}</p><div className="message-bubble">{m.text}</div></div></div>)}</div><div className="chat-compose"><button aria-label="Attach file" className="compose-icon"><Paperclip size={18} /></button><input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) send() }} placeholder="Describe what’s on your mind..." /><button aria-label="Send message" onClick={send} className="send-button"><Send size={17} /></button></div></div><div className="safety-note"><AlertTriangle size={15} /><span>Carewise is not a replacement for professional medical advice. If this is an emergency, call your local emergency number.</span></div></div> }
+function Scanner({ setView }: { setView: (v: string) => void }) { const [file, setFile] = useState(false); return <div className="content"><SectionTitle eyebrow="Document intelligence" title="Understand your report."><button onClick={() => setView('chat')} className="secondary-button hidden sm:flex"><MessageCircle size={16} /> Ask a follow-up</button></SectionTitle><p className="mt-3 max-w-xl text-[15px] leading-6 text-muted-foreground">Upload a lab result or medical document. We’ll translate the language into clear, useful context.</p>{!file ? <button className="dropzone mt-8" onClick={() => setFile(true)}><div className="drop-icon"><Upload size={22} /></div><h2>Drop your report here</h2><p>or click to browse · PDF, JPG, PNG up to 10 MB</p><span className="secondary-button mt-5">Choose a file</span></button> : <div className="report-layout mt-8"><div className="report-preview"><div className="paper"><div className="paper-line wide" /><div className="paper-line" /><div className="paper-line short" /><div className="paper-gap" /><div className="paper-chart"><span /><span /><span /><span /><span /></div><div className="paper-line wide" /><div className="paper-line" /></div><div className="flex items-center gap-3 border-t border-border pt-4"><FileText size={18} className="text-primary" /><div><p className="text-sm font-semibold">blood-work-march.pdf</p><p className="text-xs text-muted-foreground">Analyzed just now</p></div><Check size={17} className="ml-auto text-primary" /></div></div><div className="analysis-card"><div className="flex items-center gap-3"><div className="ai-avatar"><Sparkles size={16} /></div><div><p className="text-sm font-semibold">Your results, simplified</p><p className="text-xs text-muted-foreground">A high-level overview</p></div></div><div className="analysis-item"><span className="analysis-dot good" /><div><p className="text-sm font-semibold">Most levels look typical</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Your red blood cell count and thyroid marker are within the typical reference range.</p></div></div><div className="analysis-item"><span className="analysis-dot watch" /><div><p className="text-sm font-semibold">One result worth discussing</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Your vitamin D appears slightly below the reference range. This is common and treatable.</p></div></div><button onClick={() => setView('chat')} className="primary-button w-full">Ask about these results <ArrowRight size={16} /></button></div></div>}<div className="trust-banner mt-8"><ShieldCheck size={21} /><div><p className="text-sm font-semibold">Your documents stay yours</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Reports are encrypted and can be deleted from your history at any time.</p></div></div></div> }
+function SimpleView({ type, setView }: { type: string; setView: (v: string) => void }) { const title = type === 'history' ? 'Your care history' : 'Account settings'; const eyebrow = type === 'history' ? 'Past consultations' : 'Personal workspace'; return <div className="content"><SectionTitle eyebrow={eyebrow} title={title} /><div className="simple-card mt-8">{type === 'history' ? consultations.map((c) => <button key={c.title} onClick={() => setView('chat')} className="consult-row"><div className={`consult-icon ${c.color}`}><MessageCircle size={17} /></div><div className="flex-1 text-left"><p className="text-sm font-semibold">{c.title}</p><p className="mt-1 text-xs text-muted-foreground">{c.date}</p></div><ArrowRight size={16} className="text-muted-foreground" /></button>) : <><div className="setting-row"><div><p className="text-sm font-semibold">Profile details</p><p className="mt-1 text-xs text-muted-foreground">Alex Morgan · alex@example.com</p></div><ChevronDown size={16} /></div><div className="setting-row"><div><p className="text-sm font-semibold">Notifications</p><p className="mt-1 text-xs text-muted-foreground">Medication reminders enabled</p></div><div className="toggle"><span /></div></div><div className="setting-row"><div><p className="text-sm font-semibold">Privacy & data</p><p className="mt-1 text-xs text-muted-foreground">Manage your encrypted health data</p></div><ArrowRight size={16} /></div></>}</div></div> }
+export default function Page() { const [view, setView] = useState('home'); const [open, setOpen] = useState(false); return <div className="app-shell"><Sidebar view={view} setView={setView} open={open} setOpen={setOpen} /><div className="main-shell"><Topbar setOpen={setOpen} setView={setView} />{view === 'home' && <Home setView={setView} />}{view === 'chat' && <Chat setView={setView} />}{view === 'scan' && <Scanner setView={setView} />}{(view === 'history' || view === 'settings') && <SimpleView type={view} setView={setView} />}{view === 'emergency' && <div className="content"><div className="emergency-panel"><AlertTriangle size={32} /><h1>Emergency help</h1><p>If you or someone else may be in immediate danger, call your local emergency number now.</p><button className="primary-button" onClick={() => setView('home')}>Return to carewise</button></div></div>}<button onClick={() => setView('chat')} className="fab" aria-label="Start a new chat"><Plus size={22} /></button></div></div> }
